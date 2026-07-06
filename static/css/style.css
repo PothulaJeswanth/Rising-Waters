@@ -1,0 +1,202 @@
+/* Custom Design System for Rising Waters - Flood Prediction Portal */
+
+:root {
+    --bg-darker: #080d16;
+    --bg-dark: #0f172a;
+    --bg-card: rgba(30, 41, 59, 0.7);
+    --border-color: rgba(71, 85, 105, 0.4);
+    --warning-glow: 0 0 15px rgba(245, 158, 11, 0.4);
+    --danger-glow: 0 0 15px rgba(239, 68, 68, 0.4);
+    --success-glow: 0 0 15px rgba(16, 185, 129, 0.4);
+    
+    --color-primary: #38bdf8;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-success: #10b981;
+}
+
+body {
+    background-color: var(--bg-darker);
+    background-image: 
+        radial-gradient(at 10% 20%, rgba(14, 116, 144, 0.15) 0px, transparent 50%),
+        radial-gradient(at 90% 80%, rgba(220, 38, 38, 0.08) 0px, transparent 50%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Glassmorphism Styles */
+.bg-glass {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+}
+
+.bg-dark-glass {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.bg-glass-danger {
+    background: rgba(239, 68, 68, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* Gradients */
+.text-gradient {
+    background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-danger-gradient {
+    background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%);
+    box-shadow: var(--danger-glow);
+    border-bottom: 2px solid #ef4444;
+}
+
+.bg-success-gradient {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+    box-shadow: var(--success-glow);
+    border-bottom: 2px solid #10b981;
+}
+
+/* Navbar Customizations */
+.navbar {
+    background-color: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+}
+
+.brand-text {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    font-size: 1.3rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #94a3b8 !important;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #f59e0b !important;
+    text-shadow: 0 0 8px rgba(245, 158, 11, 0.3);
+}
+
+/* Buttons */
+.glow-btn {
+    transition: all 0.3s ease;
+    border: 1px solid var(--color-warning);
+}
+
+.glow-btn:hover {
+    box-shadow: var(--warning-glow);
+    transform: translateY(-2px);
+    background-color: #d97706 !important;
+}
+
+/* Input Form Elements */
+.form-range::-webkit-slider-thumb {
+    background: var(--color-warning);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+.form-range::-moz-range-thumb {
+    background: var(--color-warning);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+.form-range::-ms-thumb {
+    background: var(--color-warning);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+.form-control:focus {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    border-color: var(--color-warning);
+    box-shadow: var(--warning-glow);
+    color: #fff;
+}
+
+.text-muted-soft {
+    color: #64748b !important;
+}
+
+/* Radar/Circle Gauge Representation */
+.progress-ring-container {
+    position: relative;
+    width: 160px;
+    height: 160px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring__circle {
+    transition: stroke-dashoffset 0.8s ease-in-out;
+    stroke-linecap: round;
+}
+
+.progress-ring__circle-bg {
+    stroke: rgba(71, 85, 105, 0.2);
+}
+
+.stroke-danger {
+    stroke: var(--color-danger);
+    filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.5));
+}
+
+.stroke-success {
+    stroke: var(--color-success);
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.5));
+}
+
+/* Micro-animations */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.08); opacity: 1; filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.6)); }
+    100% { transform: scale(1); opacity: 0.9; }
+}
+
+.pulse {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* Interactive Tabs for EDA */
+.id-tabs .nav-link {
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #94a3b8;
+    background: transparent;
+    font-weight: 500;
+}
+
+.id-tabs .nav-link:hover {
+    color: #fff;
+    border-bottom-color: rgba(245, 158, 11, 0.4);
+}
+
+.id-tabs .nav-link.active {
+    color: var(--color-warning);
+    border-bottom: 2px solid var(--color-warning);
+}
+
+/* Table Style Override */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(30, 41, 59, 0.4);
+    color: #e2e8f0;
+}
+
+/* Footer Style */
+.footer {
+    background-color: #030712;
+}

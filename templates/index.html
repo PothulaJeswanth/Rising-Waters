@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Rising Waters{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Hero Banner -->
+    <div class="col-12 mb-4">
+        <div class="card bg-glass text-white shadow-lg border-0 overflow-hidden">
+            <div class="card-body p-5 position-relative">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 z-index-1">
+                        <span class="badge bg-warning text-dark mb-3 px-3 py-2 fw-semibold text-uppercase tracking-wider">
+                            <i class="fa-solid fa-triangle-exclamation me-1"></i> Meteorological Warning System
+                        </span>
+                        <h1 class="display-5 font-outfit fw-bold text-gradient mb-3">Rising Waters: Flood Prediction Portal</h1>
+                        <p class="lead text-light-muted mb-4">An advanced machine learning predictive framework analyzing precipitation, river hydrology, topography, and surface runoff to deliver real-time localized flood risk alerts.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="/predict" class="btn btn-warning btn-lg px-4 fw-bold shadow-sm glow-btn">
+                                <i class="fa-solid fa-calculator me-2"></i> Predict Flood Risk
+                            </a>
+                            <a href="/about" class="btn btn-outline-light btn-lg px-4">
+                                <i class="fa-solid fa-circle-info me-2"></i> How it Works
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 d-none d-lg-block text-center">
+                        <i class="fa-solid fa-house-flood-water text-warning opacity-25" style="font-size: 15rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- System Status Grid -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-glass h-100 border-secondary">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-circle bg-success-subtle p-3 me-3 text-success">
+                    <i class="fa-solid fa-circle-check fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted mb-1 text-uppercase small tracking-wider">System Status</h6>
+                    <h4 class="mb-0 fw-bold">ONLINE</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-glass h-100 border-secondary">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-circle bg-info-subtle p-3 me-3 text-info">
+                    <i class="fa-solid fa-gears fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted mb-1 text-uppercase small tracking-wider">Active ML Core</h6>
+                    <h4 class="mb-0 fw-bold text-info text-truncate" style="max-width: 190px;">
+                        {% if model_loaded %}{{ model_name }}{% else %}Not Loaded{% endif %}
+                    </h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-glass h-100 border-secondary">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-circle bg-warning-subtle p-3 me-3 text-warning">
+                    <i class="fa-solid fa-shield-halved fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted mb-1 text-uppercase small tracking-wider">Early Warning Coverage</h6>
+                    <h4 class="mb-0 fw-bold">100% Regional</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EDA & Model Comparison Visualizations -->
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-glass shadow border-secondary mb-4">
+            <div class="card-header bg-dark-glass d-flex justify-content-between align-items-center py-3 border-bottom border-secondary">
+                <h5 class="mb-0 font-outfit text-white">
+                    <i class="fa-solid fa-chart-column text-warning me-2"></i> Exploratory Data Analysis & Model Analysis
+                </h5>
+                <span class="badge bg-secondary">System Generated Plots</span>
+            </div>
+            <div class="card-body">
+                {% if not model_loaded %}
+                <div class="alert alert-warning text-center my-4 py-4 border-warning bg-glass">
+                    <i class="fa-solid fa-triangle-exclamation fs-1 text-warning mb-3"></i>
+                    <h4>Model Training Data & Plots Not Generated Yet</h4>
+                    <p class="mb-3 text-muted">The ML models have not been trained, and EDA plots are not ready. Run the training script on your system first.</p>
+                    <code class="d-inline-block bg-dark text-warning p-2 rounded mb-3">python model_training.py</code>
+                </div>
+                {% else %}
+                <!-- Tabs Navigation -->
+                <ul class="nav nav-tabs card-header-tabs id-tabs mb-4" id="edaTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="rainfall-tab" data-bs-toggle="tab" data-bs-target="#rainfall" type="button" role="tab" aria-controls="rainfall" aria-selected="true">
+                            <i class="fa-solid fa-cloud-showers-heavy me-2"></i> Rainfall Distributions
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="correlation-tab" data-bs-toggle="tab" data-bs-target="#correlation" type="button" role="tab" aria-controls="correlation" aria-selected="false">
+                            <i class="fa-solid fa-square-poll-vertical me-2"></i> Feature Correlation
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="environmental-tab" data-bs-toggle="tab" data-bs-target="#environmental" type="button" role="tab" aria-controls="environmental" aria-selected="false">
+                            <i class="fa-solid fa-water me-2"></i> Environmental Factors
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="model-comp-tab" data-bs-toggle="tab" data-bs-target="#model-comp" type="button" role="tab" aria-controls="model-comp" aria-selected="false">
+                            <i class="fa-solid fa-circle-nodes me-2"></i> Model Comparisons
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="importance-tab" data-bs-toggle="tab" data-bs-target="#importance" type="button" role="tab" aria-controls="importance" aria-selected="false">
+                            <i class="fa-solid fa-key me-2"></i> Feature Importance
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tabs Content -->
+                <div class="tab-content border-top border-secondary pt-4" id="edaTabsContent">
+                    <!-- Tab 1: Rainfall -->
+                    <div class="tab-pane fade show active text-center" id="rainfall" role="tabpanel" aria-labelledby="rainfall-tab">
+                        <h6 class="text-start text-muted mb-3">Analysis of annual and seasonal precipitation ranges linked to positive flood events. Higher concentration of flood records resides in elevated rainfall categories.</h6>
+                        <img src="{{ url_for('static', filename='images/rainfall_distributions.png') }}" class="img-fluid rounded border border-secondary shadow-lg bg-dark" alt="Rainfall Distributions Plot" style="max-height: 480px;">
+                    </div>
+                    <!-- Tab 2: Correlation -->
+                    <div class="tab-pane fade text-center" id="correlation" role="tabpanel" aria-labelledby="correlation-tab">
+                        <h6 class="text-start text-muted mb-3">Lower-triangle correlation heatmap illustrating linear dependency levels between hydrological features, indicating heavy relationships between river swelling and rainfall indices.</h6>
+                        <img src="{{ url_for('static', filename='images/correlation_heatmap.png') }}" class="img-fluid rounded border border-secondary shadow-lg bg-dark" alt="Correlation Heatmap" style="max-height: 480px;">
+                    </div>
+                    <!-- Tab 3: Environmental Factors -->
+                    <div class="tab-pane fade text-center" id="environmental" role="tabpanel" aria-labelledby="environmental-tab">
+                        <h6 class="text-start text-muted mb-3">Distributions of River Swelling levels (meters) and Cloud Visibility Index (1-10) contrasted directly across low and high risk classifications.</h6>
+                        <img src="{{ url_for('static', filename='images/environmental_factors.png') }}" class="img-fluid rounded border border-secondary shadow-lg bg-dark" alt="Environmental Factors Boxplots" style="max-height: 480px;">
+                    </div>
+                    <!-- Tab 4: Model Comparison -->
+                    <div class="tab-pane fade text-center" id="model-comp" role="tabpanel" aria-labelledby="model-comp-tab">
+                        <h6 class="text-start text-muted mb-3">Quantitative comparison showing Accuracy and F1 Score for K-Nearest Neighbors, Decision Trees, Random Forests, and XGBoost Classifiers.</h6>
+                        <img src="{{ url_for('static', filename='images/model_comparison.png') }}" class="img-fluid rounded border border-secondary shadow-lg bg-dark" alt="Model Comparisons" style="max-height: 480px;">
+                    </div>
+                    <!-- Tab 5: Feature Importance -->
+                    <div class="tab-pane fade text-center" id="importance" role="tabpanel" aria-labelledby="importance-tab">
+                        <h6 class="text-start text-muted mb-3">Feature importance hierarchy calculated by the champion ensemble classifier indicating which metrics drive prediction weight the most.</h6>
+                        <img src="{{ url_for('static', filename='images/feature_importance.png') }}" class="img-fluid rounded border border-secondary shadow-lg bg-dark" alt="Feature Importance Chart" style="max-height: 480px;">
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

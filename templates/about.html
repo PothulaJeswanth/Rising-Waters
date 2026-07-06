@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}About System | Rising Waters{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Header -->
+    <div class="col-12 mb-4">
+        <h2 class="font-outfit text-white fw-bold border-bottom border-secondary pb-3">
+            <i class="fa-solid fa-circle-info text-warning me-2"></i> About the Flood Prediction System
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Hydrological Indicators Section -->
+    <div class="col-lg-8 mb-4">
+        <div class="card bg-glass h-100 border-secondary">
+            <div class="card-header bg-dark-glass py-3 border-bottom border-secondary text-white fw-semibold">
+                <i class="fa-solid fa-temperature-arrow-up text-warning me-2"></i> Core Environmental & Hydrological Indicators
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Our machine learning classifiers evaluate seven meteorological and geographical features to calculate the probability of flood events. Understanding these parameters helps contextualize predictions:</p>
+                
+                <div class="list-group list-group-flush bg-transparent">
+                    <div class="list-group-item bg-transparent text-white border-secondary px-0 py-3">
+                        <h6 class="mb-1 text-warning fw-semibold"><i class="fa-solid fa-cloud-rain me-2"></i> Annual Rainfall (800 - 4500 mm)</h6>
+                        <p class="mb-0 text-muted small">The total cumulative precipitation received over a 12-month period. Elevated annual rainfall saturates underground aquifers, significantly decreasing the soil's natural capacity to absorb additional surface water.</p>
+                    </div>
+                    <div class="list-group-item bg-transparent text-white border-secondary px-0 py-3">
+                        <h6 class="mb-1 text-warning fw-semibold"><i class="fa-solid fa-cloud-showers-water me-2"></i> Seasonal Rainfall (200 - 2500 mm)</h6>
+                        <p class="mb-0 text-muted small">Concentrated precipitation levels during monsoon or active wet seasons. Intense, short-duration seasonal rainfall triggers rapid overland flow and flash flooding, especially in urban environments.</p>
+                    </div>
+                    <div class="list-group-item bg-transparent text-white border-secondary px-0 py-3">
+                        <h6 class="mb-1 text-warning fw-semibold"><i class="fa-solid fa-ruler-vertical me-2"></i> River Level (0.00 - 15.00 meters)</h6>
+                        <p class="mb-0 text-muted small">The measured level of nearby rivers. Normal non-flood levels range from 1 to 3 meters. Active swelling beyond critical bank stages (typically > 6.0 meters) presents immediate overflowing hazards to surrounding floodplains.</p>
+                    </div>
+                    <div class="list-group-item bg-transparent text-white border-secondary px-0 py-3">
+                        <h6 class="mb-1 text-warning fw-semibold"><i class="fa-solid fa-mountain me-2"></i> Elevation (0 - 1000 meters)</h6>
+                        <p class="mb-0 text-muted small">The altitude of the region above mean sea level. Low-lying delta regions and coastal basins (elevation < 15m) are highly susceptible to gravitational pooling, while higher elevation areas act as runoff paths.</p>
+                    </div>
+                    <div class="list-group-item bg-transparent text-white border-secondary px-0 py-3">
+                        <h6 class="mb-1 text-warning fw-semibold"><i class="fa-solid fa-droplet me-2"></i> Humidity (0 - 100%)</h6>
+                        <p class="mb-0 text-muted small">The concentration of water vapor in the atmosphere. High relative humidity levels limit atmospheric moisture absorption capacity, indicating persistent storm fronts and increasing precipitation likelihood.</p>
+                    </div>
+                    <div class="list-group-item bg-transparent text-white border-secondary px-0 py-3">
+                        <h6 class="mb-1 text-warning fw-semibold"><i class="fa-solid fa-smog me-2"></i> Cloud Visibility Index (1 - 10)</h6>
+                        <p class="mb-0 text-muted small">Meteorological horizontal visibility. Lower levels (1-3) represent heavy, dense low-hanging cloud decks, fog, or active storm cells, directly corresponding to immediate rainfall and flood potential.</p>
+                    </div>
+                    <div class="list-group-item bg-transparent text-white border-secondary px-0 py-3">
+                        <h6 class="mb-1 text-warning fw-semibold"><i class="fa-solid fa-fill-drip me-2"></i> Water Accumulation Index (1 - 10)</h6>
+                        <p class="mb-0 text-muted small">An indicator of pre-existing surface water pooling caused by poor drainage infrastructure or saturated soils. Value 1 represents completely dry conditions; 10 represents maximum saturation and standing pools.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Models & Disaster Tips Sidebar -->
+    <div class="col-lg-4 mb-4">
+        <!-- Models Card -->
+        <div class="card bg-glass mb-4 border-secondary">
+            <div class="card-header bg-dark-glass py-3 border-bottom border-secondary text-white fw-semibold">
+                <i class="fa-solid fa-brain text-warning me-2"></i> ML Classification Models
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">The portal compares four advanced machine learning algorithms to select the most accurate early-warning core:</p>
+                <div class="mb-3">
+                    <span class="badge bg-dark-glass text-warning border border-secondary mb-1">Decision Tree</span>
+                    <p class="text-muted mb-0" style="font-size: 0.85rem;">Constructs human-interpretable binary rules to partition parameter thresholds.</p>
+                </div>
+                <div class="mb-3">
+                    <span class="badge bg-dark-glass text-warning border border-secondary mb-1">Random Forest</span>
+                    <p class="text-muted mb-0" style="font-size: 0.85rem;">An ensemble of diverse Decision Trees to reduce variance and boost generalization performance.</p>
+                </div>
+                <div class="mb-3">
+                    <span class="badge bg-dark-glass text-warning border border-secondary mb-1">K-Nearest Neighbors</span>
+                    <p class="text-muted mb-0" style="font-size: 0.85rem;">Classifies state vectors by matching against historic weather scenarios (centroids).</p>
+                </div>
+                <div>
+                    <span class="badge bg-dark-glass text-warning border border-secondary mb-1">XGBoost Classifier</span>
+                    <p class="text-muted mb-0" style="font-size: 0.85rem;">A state-of-the-art gradient boosted tree framework optimizing objective loss functions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disaster Guidelines Card -->
+        <div class="card bg-glass border-secondary">
+            <div class="card-header bg-danger-subtle py-3 border-bottom border-danger text-danger fw-semibold">
+                <i class="fa-solid fa-kit-medical me-2"></i> Flood Response Guidelines
+            </div>
+            <div class="card-body" style="font-size: 0.9rem;">
+                <div class="d-flex mb-3">
+                    <div class="text-warning me-3">
+                        <i class="fa-solid fa-hourglass-start fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-white mb-1 fw-bold">Before a Flood (Preparation)</h6>
+                        <p class="text-muted mb-0 small">Secure an emergency kit (water, non-perishables, flashlight). Pinpoint high-ground escape routes. Elevate electric panels.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-3">
+                    <div class="text-danger me-3">
+                        <i class="fa-solid fa-person-running fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-white mb-1 fw-bold">During a Flood (Response)</h6>
+                        <p class="text-muted mb-0 small">Evacuate immediately if ordered. Never walk or drive through flowing water ("Turn Around, Don't Drown"). Move to high floors.</p>
+                    </div>
+                </div>
+                <div class="d-flex">
+                    <div class="text-info me-3">
+                        <i class="fa-solid fa-clipboard-check fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-white mb-1 fw-bold">After a Flood (Recovery)</h6>
+                        <p class="text-muted mb-0 small">Only return home when local authorities declare safety. Avoid contact with flood waters (sewage, live electrical wires).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
